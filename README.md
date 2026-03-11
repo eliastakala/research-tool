@@ -17,6 +17,7 @@ LangGraph/LangChain for the AI stuff, logging with LangSmith. Currently using An
 ## Future ToDos
 
 - Planning to add evaluation for various steps and structured outputs
+- Developing better rubric for the research
 - Containerization
 - Frontend
 - Doing badass research:D
