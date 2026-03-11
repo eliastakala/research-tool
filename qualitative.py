@@ -9,6 +9,10 @@ import pymupdf
 
 load_dotenv()
 
+def hello():
+    res = "Hello from qualitative"
+    return res
+
 def make_pdf_reader_tool(pdf_path: Path):
     # Extract text once upfront, tool just searches it
     doc = pymupdf.open(pdf_path)
@@ -20,7 +24,7 @@ def make_pdf_reader_tool(pdf_path: Path):
         """Search the uploaded PDF for information relevant to the query.
         Returns the full document text. Use this to answer questions about the PDF."""
         # For MVP, return full text — for larger docs you'd chunk + embed
-        return full_text[:15000]  # Token-safe truncation
+        return full_text #[:15000]  # Token-safe truncation
 
     return read_pdf
 
@@ -65,16 +69,10 @@ def qualitative_research(question: str, pdf_path: Path | None = None):
 
 
 if __name__ == "__main__":
-    # Example 1: Web research only
+    # Example 1:
     answer = qualitative_research(
-        "What are the latest trends in AI-driven financial auditing?"
+        "What is the main benefit of enabling exchange in transactions with compatibility requirements, like organ donation? Furthermore, based on the article, what is the mathematical elegance of this and what aspects are generalizable to other pressing issues? If you are unsure about something you can fetch up-to-date information.",
+        pdf_path=Path("./context-research/kidney_exchange.pdf")
     )
-    print("=== Web Research ===")
+    print("=== Expert Research ===")
     print(answer)
-
-    # Example 2: PDF + web research
-    # answer = qualitative_research(
-    #     "Summarize the key findings and compare with current literature.",
-    #     pdf_path=Path("some_report.pdf"),
-    # )
-    # print(answer)
